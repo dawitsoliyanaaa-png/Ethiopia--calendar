@@ -1,6 +1,4 @@
-from pathlib import Path
-
-html = r'''<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -159,8 +157,4 @@ document.getElementById('todayDetail').textContent=`${monthName(current)} · Gre
 drawCalendar('calendarGrid');drawCalendar('calendarGrid2');renderHolidays();renderEvents();
 </script>
 </body>
-</html>'''
-
-path = Path("/mnt/data/ethiopian_calendar_soli.html")
-path.write_text(html, encoding="utf-8")
-print(path, path.stat().st_size)
+</html>
