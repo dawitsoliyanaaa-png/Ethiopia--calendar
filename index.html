@@ -1,0 +1,162 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ethiopian Calendar</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f3f0ff;
+  text-align: center;
+  padding: 15px;
+}
+.calendar {
+  background: white;
+  max-width: 420px;
+  margin: auto;
+  padding: 20px;
+  border-radius: 18px;
+  box-shadow: 0 4px 15px #ccc;
+}
+h1 { color: #5936a5; }
+#month { color: #5936a5; }
+button {
+  padding: 10px 18px;
+  margin: 8px;
+  border: none;
+  border-radius: 8px;
+  background: #5936a5;
+  color: white;
+  font-size: 16px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 5px;
+}
+.cell {
+  padding: 12px 2px;
+  background: #eee9ff;
+  border-radius: 7px;
+}
+.today {
+  background: #5936a5;
+  color: white;
+  font-weight: bold;
+}
+.dayname {
+  background: #5936a5;
+  color: white;
+  padding: 10px 0;
+  border-radius: 5px;
+}
+</style>
+</head>
+<body>
+
+<div class="calendar">
+<h1>🇪🇹 Ethiopian Calendar</h1>
+<h2 id="month"></h2>
+<div>
+<button onclick="changeMonth(-1)">Previous</button>
+<button onclick="changeMonth(1)">Next</button>
+</div>
+<div class="grid" id="days"></div>
+<p id="today"></p>
+</div>
+
+<script>
+const fmt = new Intl.DateTimeFormat(
+  'en-u-ca-ethiopic-nu-latn',
+  {year:'numeric', month:'numeric', day:'numeric'}
+);
+
+function parts(date) {
+  let p = {};
+  fmt.formatToParts(date).forEach(x => {
+    if (x.type !== 'literal') p[x.type] = x.value;
+  });
+  return {
+    year: Number(p.year),
+    month: Number(p.month),
+    day: Number(p.day)
+  };
+}
+
+let today = new Date();
+let current = new Date(
+  Date.UTC(today.getFullYear(), today.getMonth(), today.getDate())
+);
+
+function sameMonth(a,b) {
+  return a.year === b.year && a.month === b.month;
+}
+
+function firstDay(date) {
+  let d = new Date(date);
+  while (parts(new Date(d.getTime()-86400000)).month === parts(d).month &&
+         parts(new Date(d.getTime()-86400000)).year === parts(d).year) {
+    d.setUTCDate(d.getUTCDate()-1);
+  }
+  return d;
+}
+
+let start = firstDay(current);
+
+function render() {
+  let info = parts(start);
+  let names = ['Meskerem','Tikimt','Hidar','Tahsas',
+  'Tir','Yekatit','Megabit','Miyazya',
+  'Ginbot','Sene','Hamle','Nehase','Pagume'];
+
+  document.getElementById('month').textContent =
+    names[info.month-1] + ' ' + info.year;
+
+  let grid = document.getElementById('days');
+  grid.innerHTML = '';
+
+  ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].forEach(n => {
+    let e = document.createElement('div');
+    e.className = 'dayname';
+    e.textContent = n;
+    grid.appendChild(e);
+  });
+
+  let offset = start.getUTCDay();
+  for(let i=0;i<offset;i++){
+    let e=document.createElement('div');
+    grid.appendChild(e);
+  }
+
+  let d = new Date(start);
+  while(sameMonth(parts(d),info)){
+    let e=document.createElement('div');
+    e.className='cell';
+    let p=parts(d);
+    e.textContent=p.day;
+
+    if(d.toDateString() === current.toDateString())
+      e.classList.add('today');
+
+    grid.appendChild(e);
+    d.setUTCDate(d.getUTCDate()+1);
+  }
+
+  let t=parts(current);
+  document.getElementById('today').textContent =
+    'Today: ' + names[t.month-1] + ' ' + t.day + ', ' + t.year;
+}
+
+function changeMonth(direction) {
+  let d = new Date(start);
+  d.setUTCDate(d.getUTCDate() + direction*32);
+  start = firstDay(d);
+  render();
+}
+
+render();
+</script>
+</body>
+</html>
