@@ -4,249 +4,111 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ethiopian Calendar - Soliyana Dawit</title>
+<title>Soliyana Dawit - Ethiopian Calendar</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="app">
-<aside>
-<div class="brand">
-<div class="logo">EC</div>
-<div>
-<h2>Ethiopian & Gregorian<br>Calendar</h2>
-<p>All-in-one schedule manager</p>
-</div>
-</div>
-<div class="nav-label">Workspace</div>
-<nav class="nav" id="nav">
-<button class="active" data-page="dashboard">▦ Dashboard</button>
-<button data-page="calendar">▣ Calendar</button>
-<button data-page="events">☷ My Events</button>
-<button data-page="today">◷ Today</button>
-<button data-page="upcoming">⇥ Upcoming Events</button>
-<button data-page="categories">◇ Categories</button>
-<button data-page="settings">⚙ Settings</button>
-<button data-page="about">ⓘ About</button>
-</nav>
-<div class="side-bottom">Built with HTML, CSS and JavaScript</div>
-</aside>
 
-<main class="main">
-<div class="topbar">
-<div class="crumb" id="crumb">Workspace / Dashboard</div>
-<div class="today-chip" id="topDate">Ethiopian date</div>
+<div class="sidebar">
+  <h2>🇪🇹 Ethio Calendar</h2>
+  <nav>
+    <button onclick="showPage('dashboard')">Dashboard</button>
+    <button onclick="showPage('calendar')">Calendar</button>
+    <button onclick="showPage('events')">My Events</button>
+    <button onclick="showPage('today')">Today</button>
+    <button onclick="showPage('upcoming')">Upcoming Events</button>
+    <button onclick="showPage('categories')">Categories</button>
+    <button onclick="showPage('settings')">Settings</button>
+    <button onclick="showPage('about')">About</button>
+  </nav>
 </div>
 
-<div class="content">
-<section id="page-dashboard" class="page">
-<div class="welcome-card">
-<div class="welcome-label">Welcome to Ethiopian Calendar</div>
-<h2>Welcome, Soliyana Dawit!</h2>
-<p>Your Ethiopian & Gregorian calendar is ready.</p>
-<span class="student-id">ID: 02547/17</span>
-</div>
-
-<div class="page-head">
-<div>
-<div class="eyebrow">Welcome</div>
-<h1>Dashboard</h1>
-<p class="sub">Your calendar and schedule.</p>
-</div>
-<button class="btn" onclick="showPage('events')">＋ Add event</button>
-</div>
-
-<div class="card today-card">
-<h3>የዛሬ ቀን · TODAY</h3>
-<h2 id="dashEth">Loading…</h2>
-<p id="dashGreg"></p>
-</div>
-
-<div class="stats">
-<div class="stat">
-<span class="label">Events saved</span>
-<strong id="statEvents">0</strong>
-</div>
-<div class="stat">
-<span class="label">Upcoming events</span>
-<strong id="statUpcoming">0</strong>
-</div>
-<div class="stat">
-<span class="label">Ethiopian year</span>
-<strong id="statYear">—</strong>
-<small id="statMonth">—</small>
-</div>
-</div>
-
-<div class="card">
-<h3>Upcoming events</h3>
-<div id="dashUpcoming" class="list"></div>
+<main>
+<section id="dashboard" class="page">
+<h1>Welcome, Soliyana Dawit 👋</h1>
+<h3>Student ID: 02547/17</h3>
+<p>Stay organized, every day!</p>
+<div class="cards">
+  <div>🇪🇹 Ethiopian Calendar<br><h2>13 Months</h2></div>
+  <div>📅 My Events<br><h2 id="count">0</h2></div>
+  <div>🎉 Holidays<br><h2>7</h2></div>
 </div>
 </section>
 
-<section id="page-calendar" class="page hidden">
-<div class="page-head">
-<div>
-<h1>Calendar</h1>
-<p class="sub">Ethiopian monthly calendar.</p>
+<section id="calendar" class="page">
+<h1>Ethiopian Calendar</h1>
+<div class="calendar-controls">
+<button onclick="changeMonth(-1)">❮</button>
+<h2 id="monthTitle"></h2>
+<button onclick="changeMonth(1)">❯</button>
 </div>
-</div>
-<div class="calendar-layout">
-<div class="card">
-<div class="controls">
-<button class="btn outline" onclick="changeMonth(-1)">‹ Previous</button>
-<strong id="monthTitle"></strong>
-<button class="btn outline" onclick="changeMonth(1)">Next ›</button>
-</div>
-<div id="calendar" class="calendar"></div>
-<div class="actions">
-<button class="btn secondary" onclick="goToday()">Today</button>
-<select id="monthSelect" onchange="selectMonth()"></select>
-<input id="yearSelect" type="number" placeholder="Year">
-<button class="btn" onclick="selectYear()">Go</button>
-</div>
-</div>
-
-<div class="side-panel">
-<div class="card">
-<h3>Calendar key</h3>
-<p>Today</p>
-<p>● Holiday</p>
-<p>● Saved event</p>
-</div>
-<div class="card">
-<h3>Quick conversion</h3>
-<div class="field">
-<label>Year</label>
-<input id="quickYear" type="number">
-</div>
-<div class="field">
-<label>Month</label>
-<select id="quickMonth"></select>
-</div>
-<div class="field">
-<label>Day</label>
-<input id="quickDay" type="number">
-</div>
-<button class="btn" onclick="quickConvert()">Convert date</button>
-<div id="quickResult" class="result">Result appears here</div>
-</div>
-</div>
-</div>
+<div id="calendarGrid" class="calendar-grid"></div>
 </section>
 
-<section id="page-events" class="page hidden">
-<div class="page-head">
+<section id="events" class="page">
 <h1>My Events</h1>
-</div>
-<div class="card">
-<h3>Add a new event</h3>
-<div class="field">
-<label>Event title</label>
-<input id="eventTitle" placeholder="Event name">
-</div>
-<div class="row">
-<div class="field">
-<label>Ethiopian year</label>
-<input id="eventYear" type="number">
-</div>
-<div class="field">
-<label>Month</label>
-<select id="eventMonth"></select>
-</div>
-<div class="field">
-<label>Day</label>
-<input id="eventDay" type="number">
-</div>
-</div>
-<div class="row">
-<div class="field">
-<label>Time</label>
-<input id="eventTime" type="time">
-</div>
-<div class="field">
-<label>Category</label>
-<select id="eventCategory">
-<option>Personal</option>
-<option>Work</option>
-<option>Family</option>
-<option>Holiday</option>
-<option>Other</option>
-</select>
-</div>
-</div>
-<div class="field">
-<label>Notes</label>
-<textarea id="eventNotes"></textarea>
-</div>
-<button class="btn" onclick="addEvent()">Save event</button>
-</div>
-<div class="card">
-<h3>All saved events</h3>
-<div id="allEvents" class="list"></div>
+<input id="eventName" placeholder="Event title">
+<input type="date" id="eventDate">
+<button onclick="addEvent()">Add Event</button>
+<div id="eventList"></div>
+</section>
+
+<section id="today" class="page">
+<h1>Today</h1>
+<h2 id="todayDate"></h2>
+</section>
+
+<section id="upcoming" class="page">
+<h1>Upcoming Events</h1>
+<div id="upcomingList"></div>
+</section>
+
+<section id="categories" class="page">
+<h1>Categories</h1>
+<div class="cards">
+<div>📚 Study</div>
+<div>🌿 Personal</div>
+<div>💼 Work</div>
+<div>🏡 Family</div>
 </div>
 </section>
 
-<section id="page-today" class="page hidden">
-<div class="page-head"><h1>Today</h1></div>
-<div class="card today-card">
-<h3>የዛሬ ቀን</h3>
-<h2 id="todayEth"></h2>
-<p id="todayGreg"></p>
-</div>
-<div class="card">
-<h3>Today's events</h3>
-<div id="todayEvents" class="list"></div>
-</div>
+<section id="settings" class="page">
+<h1>Settings</h1>
+<label>Name</label>
+<input id="name" value="Soliyana Dawit">
+<label>Student ID</label>
+<input id="student" value="02547/17">
+<button onclick="saveProfile()">Save Profile</button>
+<p id="saved"></p>
 </section>
 
-<section id="page-upcoming" class="page hidden">
-<div class="page-head"><h1>Upcoming Events</h1></div>
-<div class="card">
-<div id="upcomingEvents" class="list"></div>
-</div>
+<section id="about" class="page">
+<h1>About</h1>
+<p>Ethiopian Calendar Project</p>
+<p>Designed for Soliyana Dawit ❤️</p>
+<h2>13 Ethiopian Months</h2>
+<div id="months"></div>
+<h2>Ethiopian Holidays</h2>
+<ul id="holidays"></ul>
 </section>
 
-<section id="page-categories" class="page hidden">
-<div class="page-head"><h1>Categories</h1></div>
-<div class="card">
-<div id="categoryList" class="list"></div>
-</div>
-</section>
+<section class="converter">
+<h2>Date Converter</h2>
+<h3>Ethiopian to Gregorian</h3>
+<input type="number" id="ethYear" placeholder="Ethiopian Year">
+<select id="ethMonth"></select>
+<input type="number" id="ethDay" placeholder="Day">
+<button onclick="ethToGreg()">Convert</button>
 
-<section id="page-settings" class="page hidden">
-<div class="page-head"><h1>Settings</h1></div>
-<div class="card">
-<h3>Calendar preferences</h3>
-<div class="field">
-<label>Language</label>
-<select id="language">
-<option value="en">English</option>
-<option value="am">አማርኛ</option>
-</select>
-</div>
-<button class="btn" onclick="saveSettings()">Save settings</button>
-</div>
-<div class="card">
-<h3>Data management</h3>
-<button class="btn danger" onclick="clearEvents()">Delete all events</button>
-</div>
+<h3>Gregorian to Ethiopian</h3>
+<input type="date" id="gregDate">
+<button onclick="gregToEth()">Convert</button>
+<p id="result"></p>
 </section>
-
-<section id="page-about" class="page hidden">
-<div class="page-head"><h1>About Ethiopian Calendar</h1></div>
-<div class="card">
-<h3>🇪🇹 Ethiopian & Gregorian Calendar</h3>
-<p>This application helps users view dates, convert calendars and manage events.</p>
-<p><b>Project:</b> Ethiopian Calendar</p>
-<p><b>Name:</b> Soliyana Dawit</p>
-<p><b>ID:</b> 02547/17</p>
-<p><b>Technology:</b> HTML, CSS and JavaScript</p>
-</div>
-</section>
-</div>
 </main>
-</div>
-<div class="toast" id="toast"></div>
-<script src="script.js" defer></script>
+
+<script src="script.js"></script>
 </body>
 </html>
+
